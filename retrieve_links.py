@@ -1,11 +1,17 @@
 import time
 
-import matplotlib.pyplot as plt
 import requests
-from IPython.display import display
 from PIL import Image
 from ultralytics import YOLO
 
+# Configuration des options IIIF
+IIIF_REGION = "full"
+IIIF_SIZE = "max"
+IIIF_ROTATION = "0"
+IIIF_QUALITY = "color"
+IIIF_FORMAT = "jpg"
+
+# On charge le modèle YOLO
 model = YOLO("yolo26n.pt")
 
 # On utilise ici les headers et on set un User Agent : le site des archives a tendance à bloquer nos requêtes
@@ -17,9 +23,10 @@ session.headers.update(
     }
 )
 
+# On va stocker tous nos liens de serveur d'image ici
 iiif_image_api_links = []
 
-
+# Fonction qui permet d'extraire le lien qui mène au serveur d'image IIIF via le lien du manifest
 def get_iiif_image_api_link(link):
     try:
         link = (
@@ -31,16 +38,16 @@ def get_iiif_image_api_link(link):
         return body["sequences"][0]["canvases"][0]["images"][0]["resource"]["service"][
             "@id"
         ]
-    except Exception as err:
+    except Exception as err:  # noqa: BLE001
         print(f"ERREUR - Le lien suivant n'a pas pu être traité: {link}")
         print(err)
 
-
+# Fonction qui permet de formater les options d'une requête Image API IIIF pour plus de simplicité
 def set_iiif_params(link, region, size, rotation, quality, format):
     return link + "/" + f"{region}/{size}/{rotation}/{quality}.{format}"
 
 
-# On lit le fichier ligne par ligne
+# On lit le fichier ligne par ligne, et on utilise les fonctions au dessus
 print("Chargement des liens...")
 with open("dataset.txt", "r", encoding="utf-8") as dataset:
     for link in dataset:
@@ -56,10 +63,10 @@ for idx, link in enumerate(iiif_image_api_links):
             session.get(
                 set_iiif_params(
                     link=link,
-                    region="full",
-                    size="max",
-                    rotation="0",
-                    quality="default",
+                    region=IIIF_REGION,
+                    size=IIIF_SIZE,
+                    rotation=IIIF_ROTATION,
+                    quality=IIIF_QUALITY,
                     format="jpg",
                 ),
                 stream=True,
@@ -71,7 +78,7 @@ for idx, link in enumerate(iiif_image_api_links):
             im_array = r.plot()
             im = Image.fromarray(im_array[..., ::-1])
         
-        im.save(f"./img/{idx}.jpg")
+        im.save(f"./img/{idx}.{IIIF_FORMAT}")
         
-    except Exception as err:
+    except Exception as err:  # noqa: BLE001
         print(err)
