@@ -1,0 +1,39 @@
+# Pipeline IIIF & Détection d'objets (YOLO)
+
+Ce dépôt documente le pipeline Python mis en place pour collecter des images d'archives via le protocole **IIIF**, appliquer un modèle **YOLO** (`yolo26n.pt`) sur un corpus dédié au football, et organiser les sorties de traitement ainsi que les annotations manuelles.
+
+---
+
+## Prérequis et installation
+
+1. Créer un environnement virtuel au préalable (voir à cette adresse : [Installing using pip and virtual environments](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/)).
+2. Installer toutes les dépendances avec cette commande :
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Processus de travail
+
+- On sélectionne un corpus de 11 images de gens qui jouent au foot.
+- Pour chaque image, on récupère le manifest JSON et on les met dans un fichier `.txt`.
+  - On récupère le lien du serveur d’image associé de manière automatisée en lisant le fichier `.txt` ligne par ligne, en faisant la requête auprès du manifest et on extrait le lien du serveur d’image dans le JSON. On stocke ces liens dynamiquement dans un tableau.
+- Une fois qu’on a tous les liens de tous les serveurs d’image, on peut commencer à travailler sur les images : rotation, taille, etc.
+- On charge les images via le code Python en faisant une requête vers le serveur d’image, en formattant la donnée binaire dans un objet, et on applique le modèle YOLO dessus, image par image et on les sauvegarde dans un dossier `img`.
+
+---
+
+## Organisation des dossiers
+
+- Les images post-traitement du modèle se trouvent dans `img`.
+- Les images annotées à la main se trouvent dans `annotated/img`.
+
+---
+
+## Utilisation IA
+
+- Certaines syntaxes/fonctions Python/mettre en place l’environnement.
+- Chercher la propriété menant au lien d’Image API IIIF (nous avons cherché pdt 15mn sans succès, puis nous nous sommes aiguillés avec l’IA).
+- Formattage propre de ce `README.md`.
