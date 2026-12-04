@@ -48,8 +48,8 @@ with open("dataset.txt", "r", encoding="utf-8") as dataset:
 print("Chargement terminé!")
 print(iiif_image_api_links)
 
-# On applique le modèle sur chacune des images et on les affiche
-for link in iiif_image_api_links:
+# On applique le modèle sur chacune des images et on les enregistre dans le dossier img
+for idx, link in enumerate(iiif_image_api_links):
     try:
         time.sleep(2)
         im = Image.open(
@@ -65,11 +65,13 @@ for link in iiif_image_api_links:
                 stream=True,
             ).raw
         )
-        result = model(im)
-        # Prochaine étape : sauvegarder les images annotées par le modèle dans un dossier.f
-        plt.figure()
-        plt.imshow(im)
-        plt.axis("off")
-        plt.show()
+        results = model(im)
+
+        for r in results:
+            im_array = r.plot()
+            im = Image.fromarray(im_array[..., ::-1])
+        
+        im.save(f"./img/{idx}.jpg")
+        
     except Exception as err:
         print(err)
