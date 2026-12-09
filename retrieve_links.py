@@ -63,9 +63,12 @@ for idx, link in enumerate(iiif_image_api_links):
                 stream=True,
             ).raw
         )
+        
+        
         # On récupère les résultats du modèle
         results = model(im)
         r = results[0]
+        
         
         # On crop les 2 meilleures détections de chaque image en faisant une requête
         # au serveur d'image IIIF
