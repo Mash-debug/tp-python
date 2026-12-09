@@ -46,7 +46,7 @@ with open("dataset.txt", "r", encoding="utf-8") as dataset:
 print("Chargement terminé!")
 print(iiif_image_api_links)
 
-# On applique le modèle sur chacune des images et on les enregistre dans le dossier img
+# On charge les images en mémoire
 for idx, link in enumerate(iiif_image_api_links):
     try:
         time.sleep(2)

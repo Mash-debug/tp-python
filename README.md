@@ -17,7 +17,7 @@ pip install -r requirements.txt
 
 ## Processus de travail
 
-- On sélectionne un corpus de 11 images de gens qui jouent au foot.
+- On sélectionne un corpus de 12 images, provenant du site gouvernemental [FranceArchives](https://francearchives.gouv.fr). Ce site gouvernemental recense des archives provenant de différents dépôts à travers la France. Nous avons effectué un mix comprenant des photographies issues des archives d'Outre-Mer, mais aussi des archives de la Ville de Marseille et des archives départementales de la Charente. Ces photographies ont été prises pendant des manifestations sportives entre 1947 et 1950. Les manifest IIIF de chacune de ces images peut être retrouvé dans le fichier `dataset.txt`
 - Pour chaque image, on récupère le manifest JSON et on les met dans un fichier `.txt`.
   - On récupère le lien du serveur d’image associé de manière automatisée en lisant le fichier `.txt` ligne par ligne, en faisant la requête auprès du manifest et on extrait le lien du serveur d’image dans le JSON. On stocke ces liens dynamiquement dans un tableau.
 - Une fois qu’on a tous les liens de tous les serveurs d’image, on peut commencer à travailler sur les images : rotation, taille, etc.
@@ -42,4 +42,5 @@ pip install -r requirements.txt
 
 - Certaines syntaxes/fonctions Python/mettre en place l’environnement.
 - Chercher la propriété menant au lien d’Image API IIIF (nous avons cherché pdt 15mn sans succès, puis nous nous sommes aiguillés avec l’IA).
+- Résolution d'un problème au niveau du crop des meilleures détections
 - Formattage propre de ce `README.md`.
