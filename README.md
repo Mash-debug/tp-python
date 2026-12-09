@@ -21,14 +21,20 @@ pip install -r requirements.txt
 - Pour chaque image, on récupère le manifest JSON et on les met dans un fichier `.txt`.
   - On récupère le lien du serveur d’image associé de manière automatisée en lisant le fichier `.txt` ligne par ligne, en faisant la requête auprès du manifest et on extrait le lien du serveur d’image dans le JSON. On stocke ces liens dynamiquement dans un tableau.
 - Une fois qu’on a tous les liens de tous les serveurs d’image, on peut commencer à travailler sur les images : rotation, taille, etc.
-- On charge les images via le code Python en faisant une requête vers le serveur d’image, en formattant la donnée binaire dans un objet, et on applique le modèle YOLO dessus, image par image et on les sauvegarde dans un dossier `img`.
+- On charge les images via le code Python en faisant une requête vers le serveur d’image, en formattant la donnée binaire dans un objet, et on applique le modèle YOLO dessus, image par image. 
+- On cherche les 2 meilleures détections sur chaque image traitée.
+- On crop les meilleures détections une à une en fonction de leurs coordonnées.
+- On compare les détections et on voit si le modèle a bien traitée l'information.
 
 ---
 
 ## Organisation des dossiers
 
-- Les images post-traitement du modèle se trouvent dans `img`.
+- Les images avant-traitement du modèle se trouvent dans `corpus`
+- Les images post-traitement du modèle se trouvent dans `treated-corpus`.
 - Les images annotées à la main se trouvent dans `annotated/img`.
+- Les images détectées comme étant les meilleures détections sur chaque image du corpus se retrouvera dans un dossier nommé `best_detections`, avec comme nom de fichier : la classe, la qualité de l'image et un identifiant unique. 
+- Les fonctions qui aident aux requêtes et au formattage se trouveront dans `helpers`
 
 ---
 
