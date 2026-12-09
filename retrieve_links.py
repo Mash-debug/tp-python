@@ -74,8 +74,8 @@ for idx, link in enumerate(iiif_image_api_links):
         best_detections = get_highest_confidence_stats(r.boxes)
         
         for best_detection in best_detections:
-            get_best_detection_from_iiif(link, best_detection, r, session, "color")
-            get_best_detection_from_iiif(link, best_detection, r, session, "gray")
+            get_best_detection_from_iiif(link, best_detection, r, session, "color", "0")
+            get_best_detection_from_iiif(link, best_detection, r, session, "gray", "0")
 
     except Exception as err:  # noqa: BLE001
         print(err)
