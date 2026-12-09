@@ -1,4 +1,4 @@
-yolo26n.pt
+yolo26*.pt
 traitement_img.py
 .venv
 best_detections/
