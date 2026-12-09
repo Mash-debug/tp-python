@@ -61,6 +61,6 @@ def get_best_detection_from_iiif(link, best_detection, r, session, quality, rota
     )
     print(f"Classe: {cls_name}\nCoordonnées: {region_str}\nScore de confiance: {conf}\nQualité: {quality}")
     
-    chemin = Path(f"best_detections/{uuid.uuid4()}_{cls_name}_{quality}.jpg")
+    chemin = Path(f"best_detections/{cls_name}_{quality}_{uuid.uuid4()}.jpg")
     chemin.parent.mkdir(parents=True, exist_ok=True)
     best_d_img.save(chemin)
