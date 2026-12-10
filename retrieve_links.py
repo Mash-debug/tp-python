@@ -18,6 +18,7 @@ IIIF_ROTATION = "0"
 IIIF_QUALITY = "color"
 IIIF_FORMAT = "jpg"
 MODEL_VERSION = "yolo26n.pt"
+DATASET_PATH = "dataset.txt"
 
 # On charge le modèle YOLO
 model = YOLO(MODEL_VERSION)
@@ -40,7 +41,7 @@ iiif_image_api_links = []
 
 # On lit le fichier ligne par ligne, et on utilise les fonctions au dessus
 print("Chargement des liens...")
-with open("dataset.txt", "r", encoding="utf-8") as dataset:
+with open(DATASET_PATH, "r", encoding="utf-8") as dataset:
     for link in dataset:
         iiif_image_api_links.append(get_iiif_image_api_link(link, session))
 print("Chargement terminé!")
